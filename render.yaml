@@ -1,0 +1,24 @@
+services:
+  - type: web_service
+    name: ecommart
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REACT_APP_FIREBASE_API_KEY
+        value: ""
+      - key: REACT_APP_FIREBASE_AUTH_DOMAIN
+        value: ""
+      - key: REACT_APP_FIREBASE_PROJECT_ID
+        value: ""
+      - key: REACT_APP_FIREBASE_STORAGE_BUCKET
+        value: ""
+      - key: REACT_APP_FIREBASE_MESSAGING_SENDER_ID
+        value: ""
+      - key: REACT_APP_FIREBASE_APP_ID
+        value: ""
+    healthCheckPath: /api/health
